@@ -1,0 +1,289 @@
+SAFE_SAMPLES = {
+    "Normal Web Browsing": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 1200.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 1,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "✅ SAFE - Normal HTTP traffic"
+    },
+    
+    "Regular Email Traffic": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 950.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 1,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "✅ SAFE - SMTP/POP3 email"
+    },
+    
+    "File Download": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 1500.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 1,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "✅ SAFE - Normal FTP/HTTPS download"
+    },
+    
+    "IoT Device Normal": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 650.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 1,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "✅ SAFE - IoT sensor data"
+    },
+    
+    "Video Streaming": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 2100.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 1,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "✅ SAFE - Netflix/YouTube streaming"
+    },
+    
+    "Ping Test": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 500.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 1,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "✅ SAFE - ICMP ping"
+    }
+}
+
+"""
+==============================================
+🚨 UNSAFE TRAFFIC SAMPLES (ATTACKS)
+==============================================
+"""
+
+UNSAFE_SAMPLES = {
+    "Man-in-the-Middle (MITM)": {
+        "arp.opcode": 1.0,
+        "http.response": 0.0,
+        "tcp.ack": 256789.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 1,
+        "tcp.checksum_": 0,
+        "tcp.ack_": 1,
+        "Expected": "🚨 ATTACK - MITM via ARP spoofing"
+    },
+    
+    "DDoS Attack - TCP Flood": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 999999.0,
+        "tcp.connection.fin": 1.0,
+        "tcp.connection.rst": 1.0,
+        "tcp.connection.syn": 1.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 0,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "🚨 CRITICAL - DDoS TCP flood"
+    },
+    
+    "SQL Injection Attempt": {
+        "arp.opcode": 0.0,
+        "http.response": 1.0,
+        "tcp.ack": 5678.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 128.0,
+        "icmp.checksum_": 0,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "🚨 ATTACK - SQL injection via HTTP"
+    },
+    
+    "Ransomware Communication": {
+        "arp.opcode": 0.0,
+        "http.response": 1.0,
+        "tcp.ack": 734567.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 1.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 255.0,
+        "icmp.checksum_": 1,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "🚨 CRITICAL - Ransomware C2 traffic"
+    },
+    
+    "Port Scanning": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 12345.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 1.0,
+        "tcp.flags.ack": 0.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 0,
+        "tcp.checksum_": 0,
+        "tcp.ack_": 1,
+        "Expected": "🚨 ATTACK - Nmap port scan"
+    },
+    
+    "SYN Flood Attack": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 456789.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 1.0,
+        "tcp.flags.ack": 0.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 0.0,
+        "icmp.checksum_": 0,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 0,
+        "Expected": "🚨 CRITICAL - SYN flood DDoS"
+    },
+    
+    "Brute Force Login": {
+        "arp.opcode": 0.0,
+        "http.response": 1.0,
+        "tcp.ack": 98765.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 1.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 64.0,
+        "icmp.checksum_": 0,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "🚨 ATTACK - SSH/FTP brute force"
+    },
+    
+    "IoT Botnet Traffic": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 567890.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 1.0,
+        "tcp.connection.syn": 1.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 1.0,
+        "mqtt.conflags": 192.0,
+        "icmp.checksum_": 0,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "🚨 CRITICAL - Mirai botnet activity"
+    },
+    
+    "DNS Tunneling": {
+        "arp.opcode": 0.0,
+        "http.response": 0.0,
+        "tcp.ack": 234567.0,
+        "tcp.connection.fin": 0.0,
+        "tcp.connection.rst": 0.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 16.0,
+        "icmp.checksum_": 1,
+        "tcp.checksum_": 0,
+        "tcp.ack_": 1,
+        "Expected": "🚨 ATTACK - Data exfiltration via DNS"
+    },
+    
+    "Zero-Day Exploit": {
+        "arp.opcode": 0.0,
+        "http.response": 1.0,
+        "tcp.ack": 876543.0,
+        "tcp.connection.fin": 1.0,
+        "tcp.connection.rst": 1.0,
+        "tcp.connection.syn": 0.0,
+        "tcp.flags.ack": 1.0,
+        "mqtt.conflag.cleansess": 0.0,
+        "mqtt.conflags": 240.0,
+        "icmp.checksum_": 0,
+        "tcp.checksum_": 1,
+        "tcp.ack_": 1,
+        "Expected": "🚨 CRITICAL - Unknown exploit pattern"
+    }
+}
+
+"""
+==============================================
+📊 KEY INDICATORS FOR DETECTION
+==============================================
+
+SAFE TRAFFIC CHARACTERISTICS:
+- tcp.ack < 3000 (low ACK numbers)
+- tcp.connection.syn = 0 (no SYN flooding)
+- tcp.connection.rst = 0 (no reset attacks)
+- tcp.connection.fin = 0 (normal termination)
+- arp.opcode = 0 (no ARP spoofing)
+- mqtt.conflags = 0 (normal MQTT)
+- All checksums = 1 (valid packets)
+
+ATTACK INDICATORS:
+- tcp.ack > 10000 (suspicious high values)
+- tcp.connection.syn = 1 (potential SYN flood)
+- tcp.connection.rst = 1 (connection resets)
+- arp.opcode = 1 (ARP spoofing/MITM)
+- mqtt.conflags > 0 (unusual MQTT behavior)
+- http.response = 1 with high tcp.ack (SQL injection)
+- Multiple flags set simultaneously (DDoS)
+- Invalid checksums (packet manipulation)
